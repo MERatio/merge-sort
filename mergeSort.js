@@ -1,19 +1,23 @@
 'use strict';
 
 function merge(arr1, arr2) {
+  let i = 0;
+  let j = 0;
   const mergedArr = [];
 
-  while (arr1.length && arr2.length) {
-    if (arr1[0] <= arr2[0]) {
-      mergedArr.push(arr1.shift());
+  while (i !== arr1.length && j !== arr2.length) {
+    if (arr1[i] <= arr2[j]) {
+      mergedArr.push(arr1[i]);
+      i++;
     } else {
-      mergedArr.push(arr2.shift());
+      mergedArr.push(arr2[j]);
+      j++;
     }
   }
 
   // Add the remaining elements.
-  mergedArr.push(...arr1.slice());
-  mergedArr.push(...arr2.slice());
+  mergedArr.push(...arr1.slice(i));
+  mergedArr.push(...arr2.slice(j));
 
   return mergedArr;
 }
